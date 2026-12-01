@@ -36,9 +36,6 @@ jobs:
       - name: Install frontend dependencies
         run: npm --prefix frontend ci
 
-      - name: Run backend API integration tests
-        run: npm --prefix backend test
-
       - name: Run frontend unit tests
         run: npm --prefix frontend test -- --watch=false
 
@@ -49,6 +46,9 @@ jobs:
         run: |
           npx --prefix frontend ng build --base-href /personal-portfolio/
           cp frontend/dist/frontend/browser/index.html frontend/dist/frontend/browser/404.html
+
+      - name: Run backend API integration tests
+        run: npm --prefix backend test
 
       - name: Setup Pages
         uses: actions/configure-pages@v5
