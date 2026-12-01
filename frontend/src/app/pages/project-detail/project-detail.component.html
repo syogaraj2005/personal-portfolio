@@ -1,0 +1,200 @@
+<div class="project-detail-viewport">
+  <!-- Crumpled Graph Paper Texture Layers -->
+  <div class="paper-grid-bg" aria-hidden="true"></div>
+  <div class="paper-creases-bg" aria-hidden="true"></div>
+  <div class="paper-grain-bg" aria-hidden="true"></div>
+
+  <!-- Top Navigation Bar: Minimal Back Button + Standard Portfolio Label + 3-Line Nav Menu -->
+  <header class="detail-top-bar">
+    <button type="button" class="back-projects-btn" (click)="backToProjects()">
+      <span aria-hidden="true">←</span>
+      <span>Projects</span>
+    </button>
+
+    <span class="detail-standard-brand">PORTFOLIO OF YOGARAJ S</span>
+
+    <button
+      type="button"
+      class="detail-3line-btn"
+      [class.open]="menuOpen()"
+      (click)="toggleMenu()"
+      [attr.aria-expanded]="menuOpen()"
+      aria-label="Toggle Navigation Menu"
+      title="Menu"
+    >
+      <span class="bar bar-1"></span>
+      <span class="bar bar-2"></span>
+      <span class="bar bar-3"></span>
+    </button>
+  </header>
+
+  <!-- Navigation Drawer Backdrop -->
+  <div
+    class="detail-drawer-backdrop"
+    [class.open]="menuOpen()"
+    (click)="closeMenu()"
+    aria-hidden="true"
+  ></div>
+
+  <!-- Slide-out 4-Item Editorial Navigation Drawer + Resume at Bottom -->
+  <aside class="detail-nav-drawer" [class.open]="menuOpen()" aria-label="Site Navigation">
+    <div class="drawer-head">
+      <span class="drawer-brand-name">YOGARAJ S</span>
+      <span class="drawer-brand-role">Software Engineer &amp; Developer</span>
+    </div>
+
+    <nav class="drawer-links-list">
+      <button
+        *ngFor="let item of navLinks"
+        type="button"
+        class="drawer-link-row"
+        (click)="navigateTo(item.route)"
+      >
+        <span class="drawer-link-num">{{ item.num }}</span>
+        <span class="drawer-link-title">{{ item.label }}</span>
+        <span class="drawer-link-arrow" aria-hidden="true">→</span>
+      </button>
+    </nav>
+
+    <div class="drawer-foot">
+      <button type="button" class="drawer-resume-cta" (click)="openResume()">
+        <span>View Resume</span>
+        <span aria-hidden="true">↗</span>
+      </button>
+      <p class="drawer-meta-note">B.E. CSE • Tirupur • 2026</p>
+    </div>
+  </aside>
+
+  <!-- Main 2-Column Editorial Detail Layout (Matching Reference Mockup Style) -->
+  <main class="detail-stage-grid">
+    <!-- LEFT COLUMN: Title + Explanation + Stack + Web & GitHub Links -->
+    <div class="detail-copy-col">
+      <div class="detail-meta-pill">
+        <span>{{ project().indexLabel }} / 06</span>
+        <span class="meta-dot">•</span>
+        <span>{{ project().year }}</span>
+        <span class="meta-dot">•</span>
+        <span>{{ project().subtitle }}</span>
+        <span class="meta-dot">•</span>
+        <span class="meta-views-count">{{ metrics().views }} Views</span>
+      </div>
+
+      <h1 class="detail-main-title">{{ project().title }}</h1>
+
+      <div class="detail-paragraphs">
+        <p *ngFor="let para of project().paragraphs" class="detail-para">{{ para }}</p>
+      </div>
+
+      <div class="detail-tech-pills" aria-label="Technologies used">
+        <span *ngFor="let tech of project().technologies" class="tech-chip">{{ tech }}</span>
+      </div>
+
+      <!-- Live Web Link + GitHub Link -->
+      <div class="detail-action-links">
+        <a
+          [href]="project().websiteUrl"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="action-btn is-primary"
+        >
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10" />
+            <line x1="2" y1="12" x2="22" y2="12" />
+            <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />
+          </svg>
+          <span>Live Website</span>
+          <span aria-hidden="true">↗</span>
+        </a>
+
+        <a
+          [href]="project().githubUrl"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="action-btn is-outline"
+        >
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 2C6.48 2 2 6.58 2 12.26c0 4.54 2.87 8.39 6.84 9.75.5.1.68-.22.68-.49 0-.24-.01-1.04-.01-1.88-2.78.62-3.37-1.21-3.37-1.21-.45-1.18-1.11-1.49-1.11-1.49-.91-.64.07-.63.07-.63 1 .07 1.53 1.06 1.53 1.06.89 1.57 2.34 1.12 2.91.85.09-.66.35-1.12.63-1.38-2.22-.26-4.56-1.14-4.56-5.07 0-1.12.39-2.03 1.03-2.75-.1-.26-.45-1.31.1-2.73 0 0 .84-.28 2.75 1.05A9.38 9.38 0 0 1 12 6.94c.85 0 1.71.12 2.51.35 1.91-1.33 2.75-1.05 2.75-1.05.55 1.42.2 2.47.1 2.73.64.72 1.03 1.63 1.03 2.75 0 3.94-2.34 4.8-4.57 5.06.36.32.68.94.68 1.9 0 1.37-.01 2.48-.01 2.81 0 .27.18.59.69.49A10.27 10.27 0 0 0 22 12.26C22 6.58 17.52 2 12 2Z" />
+          </svg>
+          <span>GitHub Repo</span>
+          <span aria-hidden="true">↗</span>
+        </a>
+
+        <button
+          type="button"
+          class="action-btn is-like"
+          [class.is-liked]="isLiked()"
+          (click)="onAppreciateProject()"
+          [attr.aria-pressed]="isLiked()"
+        >
+          <span class="like-heart" aria-hidden="true">{{ isLiked() ? '♥' : '♡' }}</span>
+          <span>{{ isLiked() ? 'Appreciated' : 'Appreciate' }}</span>
+          <span class="like-count">{{ metrics().likes }}</span>
+        </button>
+      </div>
+
+      <!-- Prev / Next Project Switcher -->
+      <div class="detail-project-pager">
+        <a [routerLink]="['/projects', prevProject().id]" class="pager-link">
+          ← {{ prevProject().name }}
+        </a>
+        <a [routerLink]="['/projects', nextProject().id]" class="pager-link">
+          {{ nextProject().name }} →
+        </a>
+      </div>
+    </div>
+
+    <!-- RIGHT COLUMN: 3D Revolving 6-Project Showcase Carousel (Runs on Every Project Page) -->
+    <div class="detail-showcase-col">
+      <div class="brochure-3d-carousel-scene" aria-label="3D Rotating Project Gallery">
+        <div class="brochure-3d-stage">
+          <div class="brochure-3d-ring">
+            <a
+              *ngFor="let item of allProjects; let i = index"
+              [routerLink]="['/projects', item.id]"
+              class="ring-project-card"
+              [class.is-active]="item.id === project().id"
+              [style.--card-angle]="((i - currentIndex()) * 60) + 'deg'"
+              [attr.title]="'View ' + item.name"
+            >
+              <!-- Card Top Strip -->
+              <div class="ring-card-head">
+                <span>YOGARAJ S</span>
+                <span>{{ item.indexLabel }}</span>
+              </div>
+
+              <!-- Colored Title Banner -->
+              <div class="ring-card-banner" [style.background]="item.accentColor">
+                <span class="ring-banner-title">{{ item.name }}</span>
+              </div>
+
+              <!-- Project Preview Image -->
+              <div class="ring-card-media">
+                <img [src]="item.image" [alt]="item.name" class="ring-card-img" loading="eager" />
+                <span class="ring-year-badge">{{ item.year }}</span>
+              </div>
+
+              <!-- Card Footer Caption -->
+              <div class="ring-card-foot">
+                <p class="ring-foot-sub">{{ item.subtitle }}</p>
+                <p class="ring-foot-cap">{{ item.caption }}</p>
+              </div>
+            </a>
+          </div>
+        </div>
+
+        <!-- Floating Shadow Directly Beneath 3D Revolving Showcase -->
+        <div class="brochure-floor-shadow" aria-hidden="true"></div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Bottom Jagged Torn White-to-Black Paper Edge -->
+  <div class="detail-torn-bottom" aria-hidden="true">
+    <svg viewBox="0 0 1920 96" preserveAspectRatio="none" class="torn-svg-divider">
+      <path
+        d="M0 24 L58 34 L118 20 L185 38 L255 24 L325 42 L395 26 L470 44 L545 28 L620 46 L695 30 L770 48 L845 32 L920 45 L995 28 L1070 46 L1145 30 L1220 48 L1295 32 L1370 44 L1445 26 L1520 42 L1595 24 L1670 38 L1745 22 L1820 36 L1880 20 L1920 26 L1920 96 L0 96 Z"
+        fill="#0c0c0c"
+      />
+    </svg>
+  </div>
+</div>

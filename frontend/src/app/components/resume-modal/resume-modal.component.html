@@ -1,0 +1,212 @@
+<div class="resume-modal-backdrop" *ngIf="portfolioService.isResumeModalOpen()" (click)="close()">
+  <div class="resume-modal-dialog" (click)="$event.stopPropagation()">
+
+    <div class="modal-header">
+      <div class="modal-title-wrap">
+        <span class="modal-badge">Official Resume</span>
+        <h3 class="modal-title">Yogaraj S &mdash; Curriculum Vitae</h3>
+
+        <div class="view-toggles" aria-label="Resume View Mode">
+          <button
+            class="toggle-btn"
+            [class.active]="activeView() === 'pdf'"
+            (click)="setView('pdf')"
+            title="View Original PDF"
+          >
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+              <polyline points="14 2 14 8 20 8"></polyline>
+            </svg>
+            <span>PDF Document</span>
+          </button>
+          <button
+            class="toggle-btn"
+            [class.active]="activeView() === 'text'"
+            (click)="setView('text')"
+            title="View Structured Text"
+          >
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <line x1="8" y1="6" x2="21" y2="6"></line>
+              <line x1="8" y1="12" x2="21" y2="12"></line>
+              <line x1="8" y1="18" x2="21" y2="18"></line>
+              <line x1="3" y1="6" x2="3.01" y2="6"></line>
+              <line x1="3" y1="12" x2="3.01" y2="12"></line>
+              <line x1="3" y1="18" x2="3.01" y2="18"></line>
+            </svg>
+            <span>Details</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="modal-actions">
+
+        <button class="modal-btn-action btn-highlight" (click)="downloadPdf()" title="Download PDF File">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+            <polyline points="7 10 12 15 17 10"></polyline>
+            <line x1="12" y1="15" x2="12" y2="3"></line>
+          </svg>
+          <span>Download PDF</span>
+        </button>
+
+        <button class="modal-btn-action" (click)="openPdfInNewTab()" title="Open PDF in new browser tab">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+            <polyline points="15 3 21 3 21 9"></polyline>
+            <line x1="10" y1="14" x2="21" y2="3"></line>
+          </svg>
+          <span>Open Tab</span>
+        </button>
+
+        <button class="modal-btn-action print-only-desktop" (click)="printResume()" title="Print Resume">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polyline points="6 9 6 2 18 2 18 9"></polyline>
+            <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
+            <rect x="6" y="14" width="12" height="8"></rect>
+          </svg>
+          <span>Print</span>
+        </button>
+
+        <button class="modal-close-btn" (click)="close()" aria-label="Close modal">
+          &times;
+        </button>
+      </div>
+    </div>
+
+    <div class="modal-body">
+
+      <div class="pdf-viewer-container" *ngIf="activeView() === 'pdf'">
+        <iframe
+          src="YOGARAJ_S_Resume.pdf#toolbar=1&navpanes=0"
+          class="pdf-frame"
+          title="Yogaraj S Resume PDF"
+        >
+          <p>Your browser does not support inline PDFs.
+            <a href="YOGARAJ_S_Resume.pdf" target="_blank">Click here to download the PDF</a>.
+          </p>
+        </iframe>
+      </div>
+
+      <div class="resume-sheet" *ngIf="activeView() === 'text'">
+
+        <header class="resume-top">
+          <h1 class="r-name">YOGARAJ S</h1>
+          <div class="r-contact-row">
+            <span><strong>Email:</strong> syogaraj2005&#64;gmail.com</span>
+            <span class="sep">&bull;</span>
+            <span><strong>Phone:</strong> +91 9363145633</span>
+            <span class="sep">&bull;</span>
+            <span><strong>Location:</strong> Tirupur, Tamil Nadu, India</span>
+          </div>
+          <div class="r-links-row">
+            <span><strong>GitHub:</strong> <a href="https://github.com/syogaraj2005" target="_blank" rel="noopener">syogaraj2005</a></span>
+            <span class="sep">&bull;</span>
+            <span><strong>LinkedIn:</strong> <a href="https://linkedin.com/in/yogaraj-s2005" target="_blank" rel="noopener">yogaraj-s2005</a></span>
+            <span class="sep">&bull;</span>
+            <span><strong>Instagram:</strong> <a href="https://instagram.com/yogaraj-s2005" target="_blank" rel="noopener">&#64;yogaraj-s2005</a></span>
+          </div>
+        </header>
+
+        <section class="r-section">
+          <h2 class="r-heading">CAREER OBJECTIVE</h2>
+          <p class="r-desc">
+            Seeking an entry-level Software Developer position to apply my skills in Java, React.js, JavaScript, MySQL, Git, and REST APIs while developing scalable applications, enhancing my technical expertise and contributing to the organization's success.
+          </p>
+        </section>
+
+        <section class="r-section">
+          <h2 class="r-heading">EDUCATION</h2>
+          <div class="r-item">
+            <div class="r-item-head">
+              <span class="r-title">B.E. &ndash; Computer Science and Engineering</span>
+              <span class="r-period">2023 &ndash; 2027</span>
+            </div>
+            <div class="r-sub">Shree Venkateshwara Hi-Tech Engineering College, Tamil Nadu</div>
+            <div class="r-cgpa"><strong>CGPA:</strong> 7.2 / 10 (Through 6th Semester)</div>
+          </div>
+        </section>
+
+        <section class="r-section">
+          <h2 class="r-heading">SKILLS</h2>
+          <div class="r-skill-row">
+            <span class="r-skill-key">Programming Languages:</span>
+            <span class="r-skill-val">Java, JavaScript, Python</span>
+          </div>
+          <div class="r-skill-row">
+            <span class="r-skill-key">Web Technologies:</span>
+            <span class="r-skill-val">HTML5, CSS3</span>
+          </div>
+          <div class="r-skill-row">
+            <span class="r-skill-key">Frameworks &amp; Libraries:</span>
+            <span class="r-skill-val">Angular, React.js, Express.js</span>
+          </div>
+          <div class="r-skill-row">
+            <span class="r-skill-key">Databases:</span>
+            <span class="r-skill-val">MySQL</span>
+          </div>
+          <div class="r-skill-row">
+            <span class="r-skill-key">Version Control &amp; Tools:</span>
+            <span class="r-skill-val">Git, GitHub, VS Code</span>
+          </div>
+          <div class="r-skill-row">
+            <span class="r-skill-key">Concepts:</span>
+            <span class="r-skill-val">Object-Oriented Programming (OOP), REST APIs, SQL, Responsive Design, Debugging, Agile</span>
+          </div>
+        </section>
+
+        <section class="r-section">
+          <h2 class="r-heading">INTERNSHIP</h2>
+          <div class="r-item">
+            <div class="r-item-head">
+              <span class="r-title">BookMind AI &ndash; Summer Internship</span>
+            </div>
+            <ul class="r-bullet-list">
+              <li>Built responsive web pages using HTML, CSS, JavaScript, and Java Spring Boot.</li>
+              <li>Developed an AI-powered platform for book donation, sharing, and recommendation.</li>
+              <li>Integrated AI features for smart book recommendations, summaries, and intelligent search.</li>
+              <li>Used MySQL for database management and Git/GitHub for version control.</li>
+            </ul>
+          </div>
+        </section>
+
+        <section class="r-section">
+          <h2 class="r-heading">PROJECTS</h2>
+
+          <div class="r-project-item">
+            <div class="r-item-head">
+              <span class="r-title">BookMind AI</span>
+              <span class="r-tech-badge">Java, Spring Boot, MySQL, AI</span>
+            </div>
+            <p class="r-desc">AI-powered book sharing platform that helps users donate, search, request, and discover books using smart recommendations, AI summaries, and intelligent search features.</p>
+          </div>
+
+          <div class="r-project-item">
+            <div class="r-item-head">
+              <span class="r-title">Interview AI Bot</span>
+              <span class="r-tech-badge">Python, Streamlit, Cohere API key</span>
+            </div>
+            <p class="r-desc">AI-powered interview preparation application that helps users practice interview questions, generate AI-based responses, and receive personalized feedback to improve their interview performance.</p>
+          </div>
+
+          <div class="r-project-item">
+            <div class="r-item-head">
+              <span class="r-title">Ride X TN Pro</span>
+              <span class="r-tech-badge">Python, Flask, HTML, CSS, JavaScript, MySQL</span>
+            </div>
+            <p class="r-desc">Smart bike rental and ride management application that allows users to explore available bikes, book rides, and manage rental details through a simple and responsive web interface.</p>
+          </div>
+        </section>
+
+        <section class="r-section">
+          <h2 class="r-heading">ACHIEVEMENTS &amp; CERTIFICATIONS</h2>
+          <ul class="r-bullet-list">
+            <li>Participated in National Level Project Competition Velammal Institute of Technology, Chennai.</li>
+            <li>Secured Second Prize in National Level Symposium Paper Presentation at Erode Sengunthar Engineering College.</li>
+            <li>Solved 100+ Java programming problems.</li>
+            <li>Built 5+ academic software projects.</li>
+          </ul>
+        </section>
+      </div>
+    </div>
+  </div>
+</div>

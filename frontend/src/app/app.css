@@ -1,0 +1,11 @@
+
+:host {
+  display: block;
+  min-height: 100vh;
+  background-color: transparent;
+}
+
+.main-content {
+  position: relative;
+  z-index: 1;
+}

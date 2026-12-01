@@ -1,0 +1,18 @@
+{
+  "name": "yogaraj-portfolio",
+  "version": "1.0.0",
+  "description": "Yogaraj S - Personal Portfolio Homepage (Angular + Express)",
+  "scripts": {
+    "start": "npm --prefix frontend start",
+    "dev": "npm --prefix frontend start",
+    "build": "npm --prefix frontend run build",
+    "build:render": "npm --prefix backend install && npm --prefix frontend install && npm --prefix frontend run build",
+    "test": "npm --prefix backend test && npm --prefix frontend test -- --watch=false",
+    "frontend": "npm --prefix frontend start",
+    "backend": "npm --prefix backend start",
+    "backend:dev": "npm --prefix backend run dev",
+    "serve:prod": "npm run build && npm --prefix backend start"
+  },
+  "author": "Yogaraj S",
+  "license": "ISC"
+}

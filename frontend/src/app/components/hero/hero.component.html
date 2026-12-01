@@ -1,0 +1,236 @@
+<div class="editorial-paper-viewport" [class.is-ready]="isReady()">
+  <!-- Crumpled Paper Texture, Grid Overlay & Soft Edge Vignette -->
+  <div class="paper-grid-layer" aria-hidden="true"></div>
+  <div class="paper-creases-layer" aria-hidden="true"></div>
+  <div class="paper-grain-layer" aria-hidden="true"></div>
+  <div class="paper-vignette-layer" aria-hidden="true"></div>
+
+  <!-- Standard Top-Left Editorial Brand Tag -->
+  <span class="hero-standard-brand">PORTFOLIO OF YOGARAJ S</span>
+
+  <!-- Top 3-Line Navigation Button -->
+  <button
+    type="button"
+    class="top-3line-nav-btn"
+    [class.open]="menuOpen()"
+    (click)="toggleMenu()"
+    [attr.aria-expanded]="menuOpen()"
+    aria-label="Toggle Navigation Menu"
+    title="Menu"
+  >
+    <span class="bar bar-1"></span>
+    <span class="bar bar-2"></span>
+    <span class="bar bar-3"></span>
+  </button>
+
+  <!-- Navigation Drawer Backdrop -->
+  <div
+    class="nav-drawer-backdrop"
+    [class.open]="menuOpen()"
+    (click)="closeMenu()"
+    aria-hidden="true"
+  ></div>
+
+  <!-- Slide-out Editorial Navigation Drawer -->
+  <aside
+    class="editorial-nav-drawer"
+    [class.open]="menuOpen()"
+    aria-label="Site Navigation"
+  >
+    <div class="drawer-head">
+      <div class="drawer-brand-col">
+        <span class="drawer-brand-name">YOGARAJ S</span>
+        <span class="drawer-brand-role">Software Engineer &amp; Developer</span>
+      </div>
+    </div>
+
+    <nav class="drawer-links-list">
+      <button
+        *ngFor="let item of config.navLinks"
+        type="button"
+        class="drawer-link-row"
+        [class.is-home]="item.route === '/'"
+        (click)="navigateTo(item.route)"
+      >
+        <span class="drawer-link-num">{{ item.num }}</span>
+        <span class="drawer-link-title">{{ item.label }}</span>
+        <span class="drawer-link-arrow" aria-hidden="true">→</span>
+      </button>
+    </nav>
+
+    <div class="drawer-foot">
+      <button type="button" class="drawer-resume-cta" (click)="openResume()">
+        <span>View Resume</span>
+        <span aria-hidden="true">↗</span>
+      </button>
+      <p class="drawer-meta-note">B.E. CSE • Tirupur • 2026</p>
+    </div>
+  </aside>
+
+  <!-- Main Centered Editorial Composition -->
+  <main class="editorial-center-stage">
+    <div class="portfolio-lockup" role="banner">
+      <!-- Top Row: Role Tag & Year aligned strictly with PORTF ... LIO -->
+      <div class="meta-role-cell">
+        <span class="meta-extended-text">{{ config.roleTag }}</span>
+      </div>
+      <div class="meta-spacer-cell" aria-hidden="true"></div>
+      <div class="meta-year-cell">
+        <span class="meta-extended-text">{{ config.year }}</span>
+      </div>
+
+      <!-- Main Row: portf + [Illustrated Head] + lio (Clean Single Word) -->
+      <div class="word-left-cell">
+        <div class="echo-word-stack" [attr.aria-label]="config.leftWord">
+          <span class="echo-layer echo-front">{{ config.leftWord }}</span>
+        </div>
+      </div>
+
+      <div
+        class="portrait-o-cell"
+        (click)="navigateTo('/about/overview')"
+        role="button"
+        tabindex="0"
+        (keydown.enter)="navigateTo('/about/overview')"
+        aria-label="Open About Portfolio"
+      >
+        <div
+          class="portrait-head-wrap"
+          [style.transform]="'translate3d(' + headParallaxX() + 'px, ' + headParallaxY() + 'px, 0)'"
+        >
+          <img
+            [src]="config.portraitSrc"
+            [alt]="config.portraitAlt"
+            class="portrait-ink-img"
+            loading="eager"
+          />
+
+          <!-- Pixel-locked SVG Eyelid Blink Overlay -->
+          <svg
+            class="eye-blink-svg"
+            viewBox="0 0 666 881"
+            preserveAspectRatio="none"
+            aria-hidden="true"
+          >
+            <defs>
+              <clipPath id="leftEyeClip">
+                <path d="M 136 477 C 166 426, 246 426, 279 479 C 246 496, 174 496, 136 477 Z" />
+              </clipPath>
+              <clipPath id="rightEyeClip">
+                <path d="M 387 479 C 420 426, 500 426, 530 477 C 492 496, 420 496, 387 479 Z" />
+              </clipPath>
+            </defs>
+
+            <!-- Left Eye Animated Shutter -->
+            <g clip-path="url(#leftEyeClip)">
+              <g class="eyelid-shutter">
+                <path d="M 132 415 L 284 415 L 284 478 Q 209 494 132 476 Z" fill="#ECECEC" />
+                <path
+                  d="M 142 476 Q 209 491 274 478"
+                  fill="none"
+                  stroke="#111111"
+                  stroke-width="6.5"
+                  stroke-linecap="round"
+                />
+              </g>
+            </g>
+
+            <!-- Right Eye Animated Shutter -->
+            <g clip-path="url(#rightEyeClip)">
+              <g class="eyelid-shutter">
+                <path d="M 382 415 L 534 415 L 534 476 Q 457 494 382 478 Z" fill="#ECECEC" />
+                <path
+                  d="M 392 478 Q 457 491 524 476"
+                  fill="none"
+                  stroke="#111111"
+                  stroke-width="6.5"
+                  stroke-linecap="round"
+                />
+              </g>
+            </g>
+          </svg>
+        </div>
+      </div>
+
+      <div class="word-right-cell">
+        <div class="echo-word-stack" [attr.aria-label]="config.rightWord">
+          <span class="echo-layer echo-front">{{ config.rightWord }}</span>
+        </div>
+      </div>
+
+      <!-- Handwritten Signature + Curved Arrow pointing up to Chin -->
+      <div class="signature-callout-cell" aria-hidden="true">
+        <div class="callout-inner">
+          <svg
+            class="curved-arrow-svg"
+            viewBox="0 0 64 78"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <path
+              class="arrow-shaft"
+              d="M52 68 C22 68, 12 46, 17 10"
+              stroke="#1a1a1a"
+              stroke-width="2"
+              stroke-linecap="round"
+            />
+            <path
+              class="arrow-tip"
+              d="M9 19 L17 9 L26 19"
+              stroke="#1a1a1a"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+          </svg>
+          <img
+            [src]="config.signatureImgSrc"
+            [alt]="config.signatureName"
+            class="handwritten-signature-img"
+            loading="eager"
+          />
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Bottom Center 3 Decorative Geometric Symbols -->
+  <nav class="bottom-symbols-bar" aria-label="Portfolio Sections">
+    <button
+      *ngFor="let sym of config.symbols"
+      type="button"
+      class="symbol-btn"
+      [attr.aria-label]="sym.label"
+      (mouseenter)="hoveredSymbol.set(sym.id)"
+      (mouseleave)="hoveredSymbol.set(null)"
+      (click)="navigateTo(sym.route)"
+    >
+      <!-- 1. Multi-point Spiky Starburst -->
+      <svg *ngIf="sym.id === 'starburst'" class="symbol-svg" viewBox="0 0 100 100" fill="currentColor">
+        <path
+          d="M50 4 L58 28 L79 13 L71 37 L96 36 L75 51 L95 69 L69 68 L74 93 L54 75 L43 97 L41 72 L18 85 L29 62 L5 60 L26 46 L10 27 L34 33 L32 8 L46 29 Z"
+        />
+      </svg>
+
+      <!-- 2. Four-Point Concave Sparkle Diamond -->
+      <svg *ngIf="sym.id === 'sparkle'" class="symbol-svg" viewBox="0 0 100 100" fill="currentColor">
+        <path
+          d="M50 4 C54 34, 66 46, 96 50 C66 54, 54 66, 50 96 C46 66, 34 54, 4 50 C34 46, 46 34, 50 4 Z"
+        />
+      </svg>
+
+      <!-- 3. Four-Leaf Clover / Club Emblem -->
+      <svg *ngIf="sym.id === 'clover'" class="symbol-svg" viewBox="0 0 100 100" fill="currentColor">
+        <circle cx="50" cy="24" r="17" />
+        <circle cx="24" cy="48" r="17" />
+        <circle cx="76" cy="48" r="17" />
+        <circle cx="50" cy="64" r="15" />
+        <path d="M50 56 L38 92 L62 92 Z" />
+      </svg>
+
+      <span class="symbol-tooltip" [class.visible]="hoveredSymbol() === sym.id">
+        {{ sym.label }}
+      </span>
+    </button>
+  </nav>
+</div>

@@ -1,0 +1,777 @@
+<div class="editorial-about-root">
+  <!-- Smooth Scroll Progress Hairline -->
+  <div
+    *ngIf="embeddedMode"
+    class="scroll-progress-bar"
+    [style.transform]="'scaleX(' + scrollProgress() + ')'"
+    aria-hidden="true"
+  ></div>
+
+  <!-- Floating Top-Right 3-Line Navigation Button (shown only on standalone /about route) -->
+  <button
+    *ngIf="!embeddedMode"
+    type="button"
+    class="abt-3line-btn"
+    [class.open]="menuOpen()"
+    (click)="toggleMenu()"
+    [attr.aria-expanded]="menuOpen()"
+    aria-label="Toggle Navigation Menu"
+    title="Menu"
+  >
+    <span class="bar bar-1"></span>
+    <span class="bar bar-2"></span>
+    <span class="bar bar-3"></span>
+  </button>
+
+  <!-- Navigation Drawer Backdrop -->
+  <div
+    *ngIf="!embeddedMode"
+    class="abt-drawer-backdrop"
+    [class.open]="menuOpen()"
+    (click)="closeMenu()"
+    aria-hidden="true"
+  ></div>
+
+  <!-- Slide-out Editorial Navigation Drawer -->
+  <aside *ngIf="!embeddedMode" class="abt-nav-drawer" [class.open]="menuOpen()" aria-label="Site Navigation">
+    <div class="drawer-head">
+      <span class="drawer-brand-name">YOGARAJ S</span>
+      <span class="drawer-brand-role">Software Engineer &amp; Developer</span>
+    </div>
+
+    <nav class="drawer-links-list">
+      <button
+        *ngFor="let item of navLinks"
+        type="button"
+        class="drawer-link-row"
+        (click)="navigateTo(item.route)"
+      >
+        <span class="drawer-link-num">{{ item.num }}</span>
+        <span class="drawer-link-title">{{ item.label }}</span>
+        <span class="drawer-link-arrow" aria-hidden="true">→</span>
+      </button>
+    </nav>
+
+    <div class="drawer-foot">
+      <button type="button" class="drawer-resume-cta" (click)="openResume()">
+        <span>View Resume</span>
+        <span aria-hidden="true">↗</span>
+      </button>
+      <p class="drawer-meta-note">B.E. CSE • Tirupur • 2026</p>
+    </div>
+  </aside>
+
+  <!-- ======================================================================
+       PAGE 1 (100vh Full Webpage): ABOUT Ticker + HELLO + Photo Selection Box + Skills + Exp
+       ====================================================================== -->
+  <section id="about-page-1" class="page1-paper-screen" aria-label="About Me">
+    <!-- Full-Width Dark Scrolling ABOUT Ticker Strip at Top -->
+    <div class="projects-ticker-ribbon about-top-ticker" aria-hidden="true">
+      <div class="ticker-track">
+        <div class="ticker-group" *ngFor="let rep of [0, 1]">
+          <ng-container *ngFor="let item of [0, 1, 2, 3, 4, 5]">
+            <span class="ticker-word">ABOUT</span>
+            <span class="ticker-icons-trio">
+              <svg class="t-icon" viewBox="0 0 100 100" fill="currentColor">
+                <path d="M50 4 L58 28 L79 13 L71 37 L96 36 L75 51 L95 69 L69 68 L74 93 L54 75 L43 97 L41 72 L18 85 L29 62 L5 60 L26 46 L10 27 L34 33 L32 8 L46 29 Z" />
+              </svg>
+              <svg class="t-icon" viewBox="0 0 100 100" fill="currentColor">
+                <path d="M50 4 C54 34, 66 46, 96 50 C66 54, 54 66, 50 96 C46 66, 34 54, 4 50 C34 46, 46 34, 50 4 Z" />
+              </svg>
+              <svg class="t-icon" viewBox="0 0 100 100" fill="currentColor">
+                <circle cx="50" cy="24" r="17" />
+                <circle cx="24" cy="48" r="17" />
+                <circle cx="76" cy="48" r="17" />
+                <circle cx="50" cy="64" r="15" />
+                <path d="M50 56 L38 92 L62 92 Z" />
+              </svg>
+            </span>
+          </ng-container>
+        </div>
+      </div>
+    </div>
+
+    <!-- Crumpled Graph Paper Layers -->
+    <div class="paper-grid-bg" aria-hidden="true"></div>
+    <div class="paper-creases-bg" aria-hidden="true"></div>
+    <div class="paper-grain-bg" aria-hidden="true"></div>
+
+    <div class="page1-stage-wrap">
+      <div class="page-standard-top-bar">
+        <span class="gracias-meta-label">PORTFOLIO OF YOGARAJ S</span>
+        <span class="gracias-meta-label">2026</span>
+      </div>
+
+      <div class="page1-content-grid">
+      <!-- LEFT: Yogaraj Cutout inside Illustrator Selection Frame -->
+      <div class="col-portrait-box">
+        <div class="illustrator-selection-frame">
+          <!-- 8 Resize Anchor Handles -->
+          <span class="anchor-sq tl" aria-hidden="true"></span>
+          <span class="anchor-sq tc" aria-hidden="true"></span>
+          <span class="anchor-sq tr" aria-hidden="true"></span>
+          <span class="anchor-sq ml" aria-hidden="true"></span>
+          <span class="anchor-sq mr" aria-hidden="true"></span>
+          <span class="anchor-sq bl" aria-hidden="true"></span>
+          <span class="anchor-sq bc" aria-hidden="true"></span>
+          <span class="anchor-sq br" aria-hidden="true"></span>
+
+          <img
+            [src]="devPhotoSrc"
+            alt="Yogaraj S holding laptop"
+            class="dev-cutout-photo"
+            loading="eager"
+          />
+        </div>
+      </div>
+
+      <!-- CENTER: HELLO + Bio + EDUCATION -->
+      <div class="col-hello-edu">
+        <h1 class="hello-display-heading">HELLO</h1>
+        <p class="intro-lead">Hi, Im Yogaraj S.</p>
+
+        <div class="intro-body-stack">
+          <p *ngFor="let p of paragraphs" class="intro-para">{{ p }}</p>
+        </div>
+
+        <h2 class="section-subhead edu-heading">EDUCATION</h2>
+        <div class="edu-block">
+          <p class="edu-degree">{{ education.degree }}</p>
+          <p class="edu-meta">{{ education.meta }}</p>
+        </div>
+      </div>
+
+      <!-- RIGHT: SKILLS (4x3 Glossy Icons) + EXPERIENCE -->
+      <div class="col-skills-exp">
+        <h2 class="section-subhead">SKILLS</h2>
+
+        <div class="skills-icon-grid">
+          <div
+            *ngFor="let sk of skillBadges"
+            class="skill-squircle-card"
+            [style.background]="sk.gradient"
+            [style.--sk-glow]="sk.glow"
+            (mouseenter)="hoveredSkill.set(sk.id)"
+            (mouseleave)="hoveredSkill.set(null)"
+            tabindex="0"
+            [attr.aria-label]="sk.name + ' - ' + sk.subtitle"
+          >
+            <div class="squircle-gloss" aria-hidden="true"></div>
+
+            <!-- Custom Tech Vector Icons / Monograms -->
+            <div class="squircle-glyph" [style.color]="sk.accentColor">
+              <!-- Java Cup -->
+              <svg *ngIf="sk.id === 'java'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M17 8h1a4 4 0 1 1 0 8h-1" />
+                <path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z" />
+                <line x1="6" y1="2" x2="6" y2="4" />
+                <line x1="10" y1="2" x2="10" y2="4" />
+                <line x1="14" y1="2" x2="14" y2="4" />
+              </svg>
+
+              <!-- JavaScript Monogram -->
+              <span *ngIf="sk.id === 'js'" class="sk-mono">JS</span>
+
+              <!-- Python Interlocking Emblem -->
+              <svg *ngIf="sk.id === 'python'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 3c-3 0-4.5 1.2-4.5 3.2V9h5.5v1H6.5C4.5 10 3 11.4 3 14s1.3 4 3.3 4H8v-2.2c0-1.8 1.4-3.3 3.3-3.3h4.2c1.4 0 2.5-1.1 2.5-2.5V6.2C18 4.2 16 3 12 3Z" />
+                <path d="M12 21c3 0 4.5-1.2 4.5-3.2V15H11v-1h6.5c2 0 3.5-1.4 3.5-4s-1.3-4-3.3-4H16v2.2c0 1.8-1.4 3.3-3.3 3.3H8.5C7.1 11.5 6 12.6 6 14v3.8C6 19.8 8 21 12 21Z" />
+              </svg>
+
+              <!-- HTML5 Shield -->
+              <svg *ngIf="sk.id === 'html'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round">
+                <path d="M4 3l1.5 16.5L12 21.5l6.5-2L20 3H4Z" />
+                <path d="M16 8H8.5l.3 3.5h6.7l-.6 5-2.9.9-2.9-.9-.2-2" stroke-linecap="round" />
+              </svg>
+
+              <!-- CSS3 Shield -->
+              <svg *ngIf="sk.id === 'css'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round">
+                <path d="M4 3l1.5 16.5L12 21.5l6.5-2L20 3H4Z" />
+                <path d="M8 8h8l-.5 3.5H10m5.5 0l-.5 4.8-3 .9-3-.9-.2-1.8" stroke-linecap="round" />
+              </svg>
+
+              <!-- MySQL Database Cylinder -->
+              <svg *ngIf="sk.id === 'mysql'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <ellipse cx="12" cy="5" rx="8" ry="3" />
+                <path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5" />
+                <path d="M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3" />
+              </svg>
+
+              <!-- React JS Atom Orbits -->
+              <svg *ngIf="sk.id === 'react'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+                <circle cx="12" cy="12" r="2" fill="currentColor" />
+                <ellipse cx="12" cy="12" rx="9" ry="3.8" />
+                <ellipse cx="12" cy="12" rx="9" ry="3.8" transform="rotate(60 12 12)" />
+                <ellipse cx="12" cy="12" rx="9" ry="3.8" transform="rotate(120 12 12)" />
+              </svg>
+
+              <!-- Flask Conical Beaker -->
+              <svg *ngIf="sk.id === 'flask'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M9 3h6" />
+                <path d="M10 3v5.5L4.8 18.2A2 2 0 0 0 6.6 21h10.8a2 2 0 0 0 1.8-2.8L14 8.5V3" />
+                <path d="M7.5 15h9" />
+              </svg>
+
+              <!-- OOPs Cubes / Class Nodes -->
+              <svg *ngIf="sk.id === 'oops'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 2l7 4v8l-7 4-7-4V6l7-4Z" />
+                <path d="M12 22V14" />
+                <path d="M19 6l-7 4-7-4" />
+              </svg>
+
+              <!-- Git Branch Diamond -->
+              <svg *ngIf="sk.id === 'git'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="6" cy="6" r="2.2" />
+                <circle cx="6" cy="18" r="2.2" />
+                <circle cx="18" cy="9" r="2.2" />
+                <path d="M6 8.2v7.6" />
+                <path d="M6 12c4 0 12 0 12-0.8" />
+              </svg>
+
+              <!-- GitHub Mark -->
+              <svg *ngIf="sk.id === 'github'" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M12 2C6.48 2 2 6.58 2 12.26c0 4.54 2.87 8.39 6.84 9.75.5.1.68-.22.68-.49 0-.24-.01-1.04-.01-1.88-2.78.62-3.37-1.21-3.37-1.21-.45-1.18-1.11-1.49-1.11-1.49-.91-.64.07-.63.07-.63 1 .07 1.53 1.06 1.53 1.06.89 1.57 2.34 1.12 2.91.85.09-.66.35-1.12.63-1.38-2.22-.26-4.56-1.14-4.56-5.07 0-1.12.39-2.03 1.03-2.75-.1-.26-.45-1.31.1-2.73 0 0 .84-.28 2.75 1.05A9.38 9.38 0 0 1 12 6.94c.85 0 1.71.12 2.51.35 1.91-1.33 2.75-1.05 2.75-1.05.55 1.42.2 2.47.1 2.73.64.72 1.03 1.63 1.03 2.75 0 3.94-2.34 4.8-4.57 5.06.36.32.68.94.68 1.9 0 1.37-.01 2.48-.01 2.81 0 .27.18.59.69.49A10.27 10.27 0 0 0 22 12.26C22 6.58 17.52 2 12 2Z" />
+              </svg>
+
+              <!-- VS Code Ribbon Emblem -->
+              <svg *ngIf="sk.id === 'vscode'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M17 3l4 2v14l-4 2-11-9 11-9Z" />
+                <path d="M3 8.5l3.5 3.5L3 15.5" />
+                <path d="M17 7v10" />
+              </svg>
+
+              <!-- Tailwind CSS Waves -->
+              <svg *ngIf="sk.id === 'tailwind'" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M12 6c-2.67 0-4.33 1.33-5 4 1-1.33 2.17-1.83 3.5-1.5.76.19 1.31.74 1.91 1.35.98 1 2.11 2.15 4.59 2.15 2.67 0 4.33-1.33 5-4-1 1.33-2.17 1.83-3.5 1.5-.76-.19-1.31-.74-1.91-1.35C15.61 7.15 14.48 6 12 6Zm-5 6c-2.67 0-4.33 1.33-5 4 1-1.33 2.17-1.83 3.5-1.5.76.19 1.31.74 1.91 1.35.98 1 2.11 2.15 4.59 2.15 2.67 0 4.33-1.33 5-4-1 1.33-2.17 1.83-3.5 1.5-.76-.19-1.31-.74-1.91-1.35C10.61 13.15 9.48 12 7 12Z" />
+              </svg>
+
+              <!-- Spring Boot Leaf Emblem -->
+              <svg *ngIf="sk.id === 'springboot'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z" />
+                <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12" />
+              </svg>
+
+              <!-- REST API Lightning Bolt -->
+              <svg *ngIf="sk.id === 'restapi'" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M13 2L4.5 13.5H11L10 22l9.5-11.5H13L13 2Z" />
+              </svg>
+
+              <!-- MongoDB Leaf -->
+              <svg *ngIf="sk.id === 'mongodb'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 2c3.5 4.2 5.5 7.7 5.5 11.2A5.5 5.5 0 0 1 12 18.7 5.5 5.5 0 0 1 6.5 13.2C6.5 9.7 8.5 6.2 12 2Z" />
+                <path d="M12 10v12" />
+              </svg>
+
+              <!-- Redis Stacked Block -->
+              <svg *ngIf="sk.id === 'redis'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 3l8 4-8 4-8-4 8-4Z" />
+                <path d="M4 12l8 4 8-4" />
+                <path d="M4 17l8 4 8-4" />
+              </svg>
+
+              <!-- Firebase Flame -->
+              <svg *ngIf="sk.id === 'firebase'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 3c2 3.5 5 5.6 5 10a5 5 0 1 1-10 0c0-2.8 1.5-5.2 3-7 .3 1.6 1 2.7 2 3.2 0-2.5.4-4.5 0-6.2Z" />
+              </svg>
+
+              <!-- Postman Rocket -->
+              <svg *ngIf="sk.id === 'postman'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09Z" />
+                <path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2Z" />
+              </svg>
+
+              <!-- Google Cloud -->
+              <svg *ngIf="sk.id === 'gcloud'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M17.5 19H9a5 5 0 0 1-.4-9.98A6 6 0 0 1 20 11a4 4 0 0 1-2.5 8Z" />
+              </svg>
+
+              <!-- Streamlit Crown -->
+              <svg *ngIf="sk.id === 'streamlit'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M3 18h18l-1.5-10-4.5 4.5L12 6l-3 6.5L4.5 8 3 18Z" />
+              </svg>
+
+              <!-- Cohere AI Neural Nodes -->
+              <svg *ngIf="sk.id === 'cohere'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 3l2.2 5.8L20 11l-5.8 2.2L12 19l-2.2-5.8L4 11l5.8-2.2L12 3Z" />
+                <circle cx="19" cy="5" r="1.5" fill="currentColor" />
+              </svg>
+
+              <!-- OpenCV Vision Eye -->
+              <svg *ngIf="sk.id === 'opencv'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6-10-6-10-6Z" />
+                <circle cx="12" cy="12" r="2.6" fill="currentColor" />
+              </svg>
+            </div>
+
+            <span class="sk-label-under">{{ sk.name }}</span>
+
+            <!-- Hover Tooltip -->
+            <div class="sk-tooltip" [class.visible]="hoveredSkill() === sk.id">
+              <strong>{{ sk.name }}</strong>
+              <span>{{ sk.subtitle }}</span>
+            </div>
+          </div>
+        </div>
+
+        <h2 class="section-subhead exp-heading">EXPERIENCE</h2>
+        <div class="exp-stack">
+          <div *ngFor="let exp of experiences" class="exp-entry">
+            <p class="exp-role">{{ exp.title }}</p>
+            <p class="exp-org">{{ exp.description }}</p>
+          </div>
+        </div>
+      </div>
+      </div>
+    </div>
+
+    <!-- Bottom Jagged Torn White Graph-Paper Edge revealing dark section below -->
+    <div class="torn-edge-bottom-seam" aria-hidden="true">
+      <svg viewBox="0 0 1920 110" preserveAspectRatio="none" class="torn-svg-divider">
+        <path
+          d="M0 18 L52 30 L110 22 L175 40 L240 28 L310 46 L385 34 L455 52 L530 38 L605 56 L680 42 L755 58 L830 44 L900 54 L960 40 L1020 55 L1095 43 L1170 57 L1245 41 L1320 54 L1395 36 L1470 50 L1545 32 L1620 45 L1695 27 L1770 39 L1845 20 L1920 14 L1920 110 L0 110 Z"
+          fill="#0b0b0b"
+        />
+        <path
+          d="M0 18 L52 30 L110 22 L175 40 L240 28 L310 46 L385 34 L455 52 L530 38 L605 56 L680 42 L755 58 L830 44 L900 54 L960 40 L1020 55 L1095 43 L1170 57 L1245 41 L1320 54 L1395 36 L1470 50 L1545 32 L1620 45 L1695 27 L1770 39 L1845 20 L1920 14"
+          fill="none"
+          stroke="rgba(255, 255, 255, 0.55)"
+          stroke-width="3"
+        />
+      </svg>
+    </div>
+  </section>
+
+  <!-- ======================================================================
+       PAGE 2 (100vh Full Webpage): Dark Torn Banner + Red Sticker Suit Portrait + Studio
+       ====================================================================== -->
+  <section id="studio-section" class="page2-studio-screen" aria-label="The Studio and Projects">
+    <!-- Top Dark Crumpled Paper Half (~54vh) -->
+    <div class="dark-banner-half">
+      <div class="page-standard-top-bar is-dark-band">
+        <span class="gracias-meta-label">PORTFOLIO OF YOGARAJ S</span>
+        <span class="gracias-meta-label">2026</span>
+      </div>
+      <div class="dark-crumple-overlay" aria-hidden="true"></div>
+
+      <!-- Curved Giant White Marquee Typography behind Red-Outlined Portrait -->
+      <svg class="curved-dark-headline" viewBox="0 0 1920 460" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <defs>
+          <path id="studioTextArc" d="M -912 72 Q 960 405 2832 72" />
+        </defs>
+        <text class="arc-display-text">
+          <textPath #arcTextA href="#studioTextArc" startOffset="0">YOGARAJ S &#160;•&#160; PORTFOLIO &#160;•&#160; YOGARAJ S &#160;•&#160; PORTFOLIO &#160;•&#160; YOGARAJ S &#160;•&#160; PORTFOLIO &#160;•&#160;</textPath>
+        </text>
+        <text class="arc-display-text">
+          <textPath #arcTextB href="#studioTextArc" startOffset="5400">YOGARAJ S &#160;•&#160; PORTFOLIO &#160;•&#160; YOGARAJ S &#160;•&#160; PORTFOLIO &#160;•&#160; YOGARAJ S &#160;•&#160; PORTFOLIO &#160;•&#160;</textPath>
+        </text>
+      </svg>
+
+      <!-- Large Close-Up Red Ripped-Paper Suit Portrait -->
+      <div class="suit-red-portrait-stage">
+        <img
+          [src]="suitPhotoRedSrc"
+          alt="Yogaraj S in suit"
+          class="suit-red-sticker-img"
+          loading="eager"
+        />
+      </div>
+    </div>
+
+    <!-- Bottom Open White Graph Paper Sheet (~46vh) with generous gap + THE STUDIO at bottom -->
+    <div class="white-studio-sheet">
+      <!-- Jagged Torn White Graph-Paper Top Horizon -->
+      <svg class="torn-top-horizon" viewBox="0 0 1920 90" preserveAspectRatio="none" aria-hidden="true">
+        <path
+          d="M0 90 L0 32 L58 18 L120 34 L190 16 L260 30 L335 15 L410 32 L485 18 L560 35 L635 16 L710 30 L785 14 L860 28 L935 16 L1010 32 L1085 15 L1160 29 L1235 17 L1310 33 L1385 16 L1460 30 L1535 14 L1610 31 L1685 17 L1760 34 L1835 18 L1920 28 L1920 90 Z"
+          fill="#eaeaea"
+        />
+      </svg>
+
+      <div class="paper-grid-bg" aria-hidden="true"></div>
+      <div class="paper-creases-bg" aria-hidden="true"></div>
+      <div class="paper-grain-bg" aria-hidden="true"></div>
+
+      <!-- Handwritten Black-Pen Certifications directly on Graph Paper + Black Pen at End -->
+      <div class="studio-certs-note" aria-label="Certifications">
+        <div class="certs-handwritten-head">
+          <span class="certs-hw-heading">Certifications</span>
+          <svg class="certs-hw-underline" viewBox="0 0 180 14" fill="none" aria-hidden="true">
+            <path d="M4 9 C 48 4, 128 11, 176 5" stroke="#161616" stroke-width="2.2" stroke-linecap="round" />
+          </svg>
+        </div>
+
+        <ul class="certs-pen-list">
+          <li *ngFor="let cert of certificates; let last = last" class="cert-pen-line">
+            <span class="cert-pen-bullet" aria-hidden="true">&bull;</span>
+            <span class="cert-pen-title">{{ cert.title }}</span>
+            <span class="cert-pen-dash" aria-hidden="true">&mdash;</span>
+            <span class="cert-pen-authority">{{ cert.authority }}</span>
+            <span class="cert-pen-year">({{ cert.year }})</span>
+
+            <!-- Ink flourish + Resting Black Pen right at the end of the final entry -->
+            <span *ngIf="last" class="cert-end-pen-wrap" aria-hidden="true">
+              <svg class="pen-ink-tail" viewBox="0 0 38 14" fill="none">
+                <path d="M2 10 Q16 12, 34 6" stroke="#161616" stroke-width="1.8" stroke-linecap="round" />
+              </svg>
+              <svg class="black-pen-svg" viewBox="0 0 140 110" fill="none">
+                <defs>
+                  <linearGradient id="penBarrelGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#3a3a3d" />
+                    <stop offset="38%" stop-color="#141416" />
+                    <stop offset="100%" stop-color="#050506" />
+                  </linearGradient>
+                  <linearGradient id="penChromeGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#f4f4f5" />
+                    <stop offset="50%" stop-color="#a1a1aa" />
+                    <stop offset="100%" stop-color="#52525b" />
+                  </linearGradient>
+                </defs>
+                <!-- Soft Paper Cast Shadow -->
+                <path d="M12 96 L124 20 L132 29 L18 100 Z" fill="rgba(0,0,0,0.16)" />
+                <!-- Pen Body angled pointing bottom-left (nib at 6,95) -->
+                <g transform="rotate(-38 22 86)">
+                  <!-- Tapered Nib Cone -->
+                  <path d="M14 82 L36 77 L36 95 L14 90 Z" fill="url(#penChromeGrad)" />
+                  <!-- Ink Tip -->
+                  <path d="M5 86 L15 82.8 L15 89.2 Z" fill="#111111" />
+                  <!-- Chrome Collar Ring -->
+                  <rect x="35" y="76.5" width="4" height="19" rx="1" fill="url(#penChromeGrad)" />
+                  <!-- Textured Grip Zone -->
+                  <rect x="39" y="77" width="24" height="18" rx="1.5" fill="#1c1c1f" />
+                  <!-- Chrome Middle Band -->
+                  <rect x="63" y="76.5" width="5" height="19" rx="1" fill="url(#penChromeGrad)" />
+                  <!-- Main Matte Black Barrel -->
+                  <rect x="68" y="76.5" width="76" height="19" rx="4" fill="url(#penBarrelGrad)" />
+                  <!-- Gloss Highlight along Top of Barrel -->
+                  <line x1="71" y1="80" x2="139" y2="80" stroke="rgba(255,255,255,0.28)" stroke-width="1.6" stroke-linecap="round" />
+                  <!-- Metallic Pocket Clip -->
+                  <path d="M98 76.5 L136 76.5 L136 72.5 L104 72.5 Q99 72.5 98 76.5 Z" fill="url(#penChromeGrad)" />
+                  <!-- Click Knock Cap -->
+                  <rect x="144" y="79" width="7" height="14" rx="2" fill="url(#penChromeGrad)" />
+                </g>
+              </svg>
+            </span>
+          </li>
+        </ul>
+      </div>
+
+      <!-- Bottom Anchor: THE STUDIO -->
+      <div class="studio-bottom-anchor">
+        <button
+          type="button"
+          class="studio-main-title-btn"
+          (click)="scrollToSection('studio-projects-band')"
+          aria-label="Scroll to The Studio Projects"
+        >
+          THE STUDIO
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================================================================
+       PAGE 3 (Continues seamlessly below THE STUDIO): PROJECTS Ticker + 6 Polaroid Cards
+       ====================================================================== -->
+  <section id="studio-projects-band" class="page3-projects-band" aria-label="Featured Studio Projects">
+    <!-- Full-Width Dark Scrolling PROJECTS Ticker Strip -->
+    <div class="projects-ticker-ribbon" aria-hidden="true">
+      <div class="ticker-track">
+        <div class="ticker-group" *ngFor="let rep of [0, 1]">
+          <ng-container *ngFor="let item of [0, 1, 2, 3, 4]">
+            <span class="ticker-word">PROJECTS</span>
+            <span class="ticker-icons-trio">
+              <svg class="t-icon" viewBox="0 0 100 100" fill="currentColor">
+                <path d="M50 4 L58 28 L79 13 L71 37 L96 36 L75 51 L95 69 L69 68 L74 93 L54 75 L43 97 L41 72 L18 85 L29 62 L5 60 L26 46 L10 27 L34 33 L32 8 L46 29 Z" />
+              </svg>
+              <svg class="t-icon" viewBox="0 0 100 100" fill="currentColor">
+                <path d="M50 4 C54 34, 66 46, 96 50 C66 54, 54 66, 50 96 C46 66, 34 54, 4 50 C34 46, 46 34, 50 4 Z" />
+              </svg>
+              <svg class="t-icon" viewBox="0 0 100 100" fill="currentColor">
+                <circle cx="50" cy="24" r="17" />
+                <circle cx="24" cy="48" r="17" />
+                <circle cx="76" cy="48" r="17" />
+                <circle cx="50" cy="64" r="15" />
+                <path d="M50 56 L38 92 L62 92 Z" />
+              </svg>
+            </span>
+          </ng-container>
+        </div>
+      </div>
+    </div>
+
+    <div class="paper-grid-bg" aria-hidden="true"></div>
+    <div class="paper-creases-bg" aria-hidden="true"></div>
+    <div class="paper-grain-bg" aria-hidden="true"></div>
+
+    <div class="studio-sheet-inner">
+      <div class="page-standard-top-bar">
+        <span class="gracias-meta-label">PORTFOLIO OF YOGARAJ S</span>
+        <span class="gracias-meta-label">2026</span>
+      </div>
+
+      <!-- 6 Tilted Polaroid Project Photo Cards -->
+      <div class="polaroid-projects-grid">
+        <a
+          *ngFor="let proj of projects"
+          [routerLink]="['/projects', proj.id]"
+          class="polaroid-card"
+          [style.--base-tilt]="proj.tilt"
+        >
+          <div class="polaroid-photo-frame">
+            <img
+              [src]="proj.image"
+              [alt]="proj.name"
+              class="polaroid-photo-img"
+              loading="lazy"
+            />
+            <span class="polaroid-year-chip">{{ proj.year }}</span>
+          </div>
+
+          <div class="polaroid-caption-area">
+            <p class="polaroid-hand-quote">{{ proj.caption }}</p>
+            <p class="polaroid-hand-sign">— {{ proj.name }}</p>
+            <span class="polaroid-stack-meta">{{ proj.tag }} ↗</span>
+          </div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================================================================
+       PAGE 4 (Full 100vh Webpage):
+       Upper Half: CONTACT Ticker + Raised THANKYOU Hero on Graph Paper
+       Lower Half (Center-to-Bottom): Pitch-Black Real-World Footer
+       ====================================================================== -->
+  <section id="contact-footer" class="page4-contact-screen" aria-label="Contact Yogaraj S">
+    <!-- Crumpled Graph Paper Background (for Upper Half) -->
+    <div class="paper-grid-bg" aria-hidden="true"></div>
+    <div class="paper-creases-bg" aria-hidden="true"></div>
+    <div class="paper-grain-bg" aria-hidden="true"></div>
+
+    <!-- Full-Width Dark Scrolling CONTACT Ticker Strip at Top -->
+    <div class="projects-ticker-ribbon contact-top-ticker" aria-hidden="true">
+      <div class="ticker-track">
+        <div class="ticker-group" *ngFor="let rep of [0, 1]">
+          <ng-container *ngFor="let item of [0, 1, 2, 3, 4]">
+            <span class="ticker-word">CONTACT</span>
+            <span class="ticker-icons-trio">
+              <svg class="t-icon" viewBox="0 0 100 100" fill="currentColor">
+                <path d="M50 4 L58 28 L79 13 L71 37 L96 36 L75 51 L95 69 L69 68 L74 93 L54 75 L43 97 L41 72 L18 85 L29 62 L5 60 L26 46 L10 27 L34 33 L32 8 L46 29 Z" />
+              </svg>
+              <svg class="t-icon" viewBox="0 0 100 100" fill="currentColor">
+                <path d="M50 4 C54 34, 66 46, 96 50 C66 54, 54 66, 50 96 C46 66, 34 54, 4 50 C34 46, 46 34, 50 4 Z" />
+              </svg>
+              <svg class="t-icon" viewBox="0 0 100 100" fill="currentColor">
+                <circle cx="50" cy="24" r="17" />
+                <circle cx="24" cy="48" r="17" />
+                <circle cx="76" cy="48" r="17" />
+                <circle cx="50" cy="64" r="15" />
+                <path d="M50 56 L38 92 L62 92 Z" />
+              </svg>
+            </span>
+          </ng-container>
+        </div>
+      </div>
+    </div>
+
+    <!-- UPPER HALF: Paper Stage with Raised THANKYOU Lockup -->
+    <div class="contact-upper-paper-band">
+      <div class="gracias-top-meta">
+        <span class="gracias-meta-label">PORTFOLIO OF YOGARAJ S</span>
+        <span class="gracias-meta-label">2026</span>
+      </div>
+
+      <div class="gracias-center-wrap">
+        <div class="gracias-lockup">
+          <button
+            type="button"
+            class="gracias-symbols-trigger"
+            (click)="scrollToTopPage()"
+            title="Back to Home"
+            aria-label="Back to Home Page"
+          >
+            <svg class="g-sym" viewBox="0 0 100 100" fill="currentColor">
+              <path d="M50 4 L58 28 L79 13 L71 37 L96 36 L75 51 L95 69 L69 68 L74 93 L54 75 L43 97 L41 72 L18 85 L29 62 L5 60 L26 46 L10 27 L34 33 L32 8 L46 29 Z" />
+            </svg>
+            <svg class="g-sym" viewBox="0 0 100 100" fill="currentColor">
+              <path d="M50 4 C54 34, 66 46, 96 50 C66 54, 54 66, 50 96 C46 66, 34 54, 4 50 C34 46, 46 34, 50 4 Z" />
+            </svg>
+            <svg class="g-sym" viewBox="0 0 100 100" fill="currentColor">
+              <circle cx="50" cy="24" r="17" />
+              <circle cx="24" cy="48" r="17" />
+              <circle cx="76" cy="48" r="17" />
+              <circle cx="50" cy="64" r="15" />
+              <path d="M50 56 L38 92 L62 92 Z" />
+            </svg>
+          </button>
+
+          <img
+            src="assets/thankyou-illustrated.png"
+            alt="THANK YOU"
+            class="thankyou-illustrated-img"
+            loading="lazy"
+          />
+        </div>
+      </div>
+    </div>
+
+    <!-- LOWER HALF (Center-to-Bottom): Pitch-Black Real-World Editorial Footer -->
+    <footer class="contact-black-footer">
+      <div class="black-footer-inner">
+        <div class="black-footer-grid">
+          <!-- Col 1: Brand Identity -->
+          <div class="bf-col bf-brand-col">
+            <div class="bf-brand-head">
+              <span class="bf-brand-name">YOGARAJ S</span>
+            </div>
+            <p class="bf-brand-desc">
+              Software Engineer &amp; Full-Stack Developer crafting responsive web platforms and practical AI-driven applications.
+            </p>
+            <div class="bf-brand-actions">
+              <button type="button" class="bf-resume-btn" (click)="openResume()">
+                <span>View Resume</span>
+                <span aria-hidden="true">↗</span>
+              </button>
+              <span class="bf-location-tag">Tirupur, Tamil Nadu, India</span>
+            </div>
+          </div>
+
+          <!-- Col 2: Navigation -->
+          <div class="bf-col">
+            <h3 class="bf-col-title">NAVIGATION</h3>
+            <ul class="bf-link-list">
+              <li>
+                <button type="button" class="bf-nav-link" (click)="scrollToTopPage()">Home</button>
+              </li>
+              <li>
+                <button type="button" class="bf-nav-link" (click)="goToFooterSection('about-page-1', '/about/overview')">About</button>
+              </li>
+              <li>
+                <button type="button" class="bf-nav-link" (click)="goToFooterSection('studio-section', '/about/experience')">The Studio</button>
+              </li>
+              <li>
+                <button type="button" class="bf-nav-link" (click)="goToFooterSection('studio-projects-band', '/about/projects')">Projects</button>
+              </li>
+              <li>
+                <button type="button" class="bf-nav-link" (click)="goToFooterSection('contact-footer', '/about/interests')">Contact</button>
+              </li>
+            </ul>
+          </div>
+
+          <!-- Col 3: Selected Projects -->
+          <div class="bf-col">
+            <h3 class="bf-col-title">PROJECTS</h3>
+            <ul class="bf-link-list">
+              <li *ngFor="let proj of projects">
+                <a [routerLink]="['/projects', proj.id]" class="bf-nav-link">{{ proj.name }}</a>
+              </li>
+            </ul>
+          </div>
+
+          <!-- Col 4: Direct Contacts & Socials -->
+          <div class="bf-col">
+            <h3 class="bf-col-title">DIRECT CONTACTS</h3>
+            <ul class="bf-contact-list">
+              <li>
+                <a href="tel:+919363145633" class="bf-contact-link">
+                  <svg class="bf-c-icon" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M6.62 10.79a15.05 15.05 0 0 0 6.59 6.59l2.2-2.2a1 1 0 0 1 1.01-.24c1.12.37 2.33.57 3.58.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1C10.07 21 3 13.93 3 5a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.46.57 3.58a1 1 0 0 1-.25 1.01l-2.2 2.2Z" />
+                  </svg>
+                  <span>+91 936-314-5633</span>
+                </a>
+              </li>
+              <li>
+                <a href="mailto:syogaraj2005@gmail.com" class="bf-contact-link">
+                  <svg class="bf-c-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="2" y="4" width="20" height="16" rx="2" />
+                    <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
+                  </svg>
+                  <span>syogaraj2005&#64;gmail.com</span>
+                </a>
+              </li>
+              <li>
+                <a href="https://linkedin.com/in/yogaraj-s2005" target="_blank" rel="noopener noreferrer" class="bf-contact-link">
+                  <svg class="bf-c-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="2" y="2" width="20" height="20" rx="4" ry="4" />
+                    <path d="M8 11v5" />
+                    <path d="M8 8v.01" />
+                    <path d="M12 16v-5" />
+                    <path d="M16 16v-3a2 2 0 0 0-4 0" />
+                  </svg>
+                  <span>in/yogaraj-s2005</span>
+                </a>
+              </li>
+              <li>
+                <a href="https://github.com/syogaraj2005" target="_blank" rel="noopener noreferrer" class="bf-contact-link">
+                  <svg class="bf-c-icon" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M12 2C6.48 2 2 6.58 2 12.26c0 4.54 2.87 8.39 6.84 9.75.5.1.68-.22.68-.49 0-.24-.01-1.04-.01-1.88-2.78.62-3.37-1.21-3.37-1.21-.45-1.18-1.11-1.49-1.11-1.49-.91-.64.07-.63.07-.63 1 .07 1.53 1.06 1.53 1.06.89 1.57 2.34 1.12 2.91.85.09-.66.35-1.12.63-1.38-2.22-.26-4.56-1.14-4.56-5.07 0-1.12.39-2.03 1.03-2.75-.1-.26-.45-1.31.1-2.73 0 0 .84-.28 2.75 1.05A9.38 9.38 0 0 1 12 6.94c.85 0 1.71.12 2.51.35 1.91-1.33 2.75-1.05 2.75-1.05.55 1.42.2 2.47.1 2.73.64.72 1.03 1.63 1.03 2.75 0 3.94-2.34 4.8-4.57 5.06.36.32.68.94.68 1.9 0 1.37-.01 2.48-.01 2.81 0 .27.18.59.69.49A10.27 10.27 0 0 0 22 12.26C22 6.58 17.52 2 12 2Z" />
+                  </svg>
+                  <span>github.com/syogaraj2005</span>
+                </a>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Bottom Bar: Left Circular Back-to-Top Arrow | Centered Copyright | Right Policy Links -->
+        <div class="black-footer-bottom-bar">
+          <button
+            type="button"
+            class="contact-back-top-circle"
+            (click)="scrollToTopPage()"
+            title="Back to Home"
+            aria-label="Scroll back to Home page"
+          >
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 19V5" />
+              <path d="m5 12 7-7 7 7" />
+            </svg>
+          </button>
+
+          <span class="bf-copyright">&copy; 2026 Yogaraj S. All rights reserved.</span>
+
+          <div class="bf-policy-links">
+            <button type="button" class="bf-policy-btn" (click)="openPolicy('privacy')">Privacy Policy</button>
+            <span class="bf-policy-sep" aria-hidden="true">&bull;</span>
+            <button type="button" class="bf-policy-btn" (click)="openPolicy('terms')">Terms of Use</button>
+            <span class="bf-policy-sep" aria-hidden="true">&bull;</span>
+            <button type="button" class="bf-policy-btn" (click)="openPolicy('cookies')">Cookie Policy</button>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Lightweight Editorial Policy Popover Modal -->
+    <div
+      *ngIf="activePolicy() as policy"
+      class="bf-policy-overlay"
+      (click)="closePolicy()"
+      role="dialog"
+      aria-modal="true"
+    >
+      <div class="bf-policy-card" (click)="$event.stopPropagation()">
+        <div class="bf-policy-card-head">
+          <h4>
+            {{
+              policy === 'privacy'
+                ? 'Privacy Policy'
+                : policy === 'terms'
+                ? 'Terms of Use'
+                : 'Cookie Policy'
+            }}
+          </h4>
+          <button type="button" class="bf-policy-close" (click)="closePolicy()" aria-label="Close">✕</button>
+        </div>
+        <p *ngIf="policy === 'privacy'">
+          This personal portfolio of Yogaraj S does not track personal browsing data or store user submissions on third-party ad networks. Contact links open your preferred email, phone, or social application directly.
+        </p>
+        <p *ngIf="policy === 'terms'">
+          All project showcases, source previews, and original visual assets on this site belong to Yogaraj S unless credited otherwise. External links redirect to live demos and public GitHub repositories.
+        </p>
+        <p *ngIf="policy === 'cookies'">
+          This website runs cleanly without advertising or analytics tracking cookies. Only standard browser navigation and session state are used during your visit.
+        </p>
+      </div>
+    </div>
+  </section>
+</div>

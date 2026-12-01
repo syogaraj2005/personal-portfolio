@@ -1,0 +1,11 @@
+services:
+  - type: web
+    name: yogaraj-personal-portfolio
+    runtime: node
+    plan: free
+    buildCommand: npm run build:render
+    startCommand: npm --prefix backend start
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_ENV
+        value: production
