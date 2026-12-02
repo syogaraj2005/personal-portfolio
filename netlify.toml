@@ -1,0 +1,11 @@
+[build]
+  command = "npm --prefix frontend ci && npx --prefix frontend ng build"
+  publish = "frontend/dist/frontend/browser"
+
+[build.environment]
+  NODE_VERSION = "22"
+
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
