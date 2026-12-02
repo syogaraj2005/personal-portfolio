@@ -1,13 +1,13 @@
 # Stage 1: Build Angular 22 SPA
-FROM node:22-alpine AS frontend-builder
+FROM node:22-slim AS frontend-builder
 WORKDIR /app/frontend
 COPY frontend/package*.json ./
-RUN npm ci
+RUN npm ci --no-audit --no-fund
 COPY frontend/ ./
 RUN npx ng build
 
 # Stage 2: Express Backend + Built SPA Production Image
-FROM node:22-alpine AS production
+FROM node:22-slim AS production
 WORKDIR /app
 
 ENV NODE_ENV=production \
@@ -15,7 +15,7 @@ ENV NODE_ENV=production \
     HOST=0.0.0.0
 
 COPY backend/package*.json ./backend/
-RUN npm --prefix backend ci --omit=dev
+RUN npm --prefix backend ci --omit=dev --no-audit --no-fund
 
 COPY backend/ ./backend/
 COPY --from=frontend-builder /app/frontend/dist/frontend/browser ./frontend/dist/frontend/browser
