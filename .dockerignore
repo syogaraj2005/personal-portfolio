@@ -1,0 +1,8 @@
+.git
+.github
+**/node_modules
+frontend/dist
+frontend/.angular
+.vscode
+*.log
+backend/storage/*.json

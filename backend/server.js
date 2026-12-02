@@ -7,10 +7,14 @@ const { ensureStorageReady } = require('./data/portfolioStore');
 
 const app = express();
 const PORT = process.env.PORT || 5000;
+const HOST = process.env.HOST || '0.0.0.0';
 
 ensureStorageReady();
 
-const allowedOrigins = (process.env.CORS_ORIGINS || 'http://localhost:4200,http://127.0.0.1:4200,http://localhost:5000')
+const allowedOrigins = (
+  process.env.CORS_ORIGINS ||
+  'http://localhost:4200,http://127.0.0.1:4200,http://localhost:5000,https://syogaraj.fly.dev'
+)
   .split(',')
   .map((o) => o.trim())
   .filter(Boolean);
@@ -87,8 +91,8 @@ app.use((err, req, res, next) => {
 });
 
 if (require.main === module) {
-  app.listen(PORT, () => {
-    console.log(`Portfolio full-stack server running on http://localhost:${PORT}`);
+  app.listen(PORT, HOST, () => {
+    console.log(`Portfolio full-stack server running on http://${HOST}:${PORT}`);
   });
 }
 
