@@ -300,6 +300,14 @@ export class AboutLayoutComponent implements OnInit, AfterViewInit, OnDestroy {
       gradient: 'linear-gradient(145deg, #061c36 0%, #020a16 100%)',
       glow: 'rgba(34, 166, 242, 0.38)',
       accentColor: '#22a6f2'
+    },
+    {
+      id: 'docker',
+      name: 'Docker',
+      subtitle: 'Containers & DevOps',
+      gradient: 'linear-gradient(145deg, #062238 0%, #020c18 100%)',
+      glow: 'rgba(36, 150, 237, 0.38)',
+      accentColor: '#2496ed'
     }
   ];
 

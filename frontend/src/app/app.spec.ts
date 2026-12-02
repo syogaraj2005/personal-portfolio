@@ -79,14 +79,14 @@ describe('Portfolio Full Application Test Suite', () => {
     expect(fixture.componentInstance.menuOpen()).toBe(false);
   });
 
-  it('renders AboutLayout with 23 skills (no Docker), 4 experiences, 3 handwritten certifications, THANKYOU illustration, and clean black footer', () => {
+  it('renders AboutLayout with 24 skills (including Docker), 4 experiences, 3 handwritten certifications, THANKYOU illustration, and clean black footer', () => {
     const fixture = TestBed.createComponent(AboutLayoutComponent);
     fixture.detectChanges();
     const cmp = fixture.componentInstance;
     const el = fixture.nativeElement as HTMLElement;
 
-    expect(cmp.skillBadges.length).toBe(23);
-    expect(cmp.skillBadges.some((s) => /docker/i.test(s.name))).toBe(false);
+    expect(cmp.skillBadges.length).toBe(24);
+    expect(cmp.skillBadges.some((s) => /docker/i.test(s.name))).toBe(true);
     expect(cmp.experiences.length).toBe(4);
     expect(cmp.certificates.length).toBe(3);
     expect(cmp.navLinks.some((n) => n.label === 'Studio')).toBe(true);

@@ -27,7 +27,7 @@ A real-world full-stack editorial personal portfolio engineered for **Yogaraj S*
 
 2. **About Section (`#about-page-1` — [about-layout.component.html](frontend/src/app/components/about-section/about-layout.component.html))**
    - Continuous scrolling `ABOUT` ticker ribbon at the top and torn paper seam at the bottom.
-   - 3-column layout: portrait in crimson selection handles frame, `HELLO` bio & `B.E. Computer Science and Engineering` education, and **23 glossy skill squircles** (`Java`, `JavaScript`, `Python`, `HTML5`, `CSS3`, `React`, `Tailwind CSS`, `Spring Boot`, `REST API`, `Flask`, `MySQL`, `MongoDB`, `Redis`, `Firebase`, `Postman`, `Google Cloud`, `Streamlit`, `Cohere AI`, `OpenCV`, `OOPs`, `Git`, `GitHub`, `VS Code`) + 4 Experience highlights.
+   - 3-column layout: portrait in crimson selection handles frame, `HELLO` bio & `B.E. Computer Science and Engineering` education, and **24 glossy skill squircles** (`Java`, `JavaScript`, `Python`, `HTML5`, `CSS3`, `React`, `Tailwind CSS`, `Spring Boot`, `REST API`, `Flask`, `MySQL`, `MongoDB`, `Redis`, `Firebase`, `Postman`, `Google Cloud`, `Streamlit`, `Cohere AI`, `OpenCV`, `OOPs`, `Git`, `GitHub`, `VS Code`, `Docker`) + 4 Experience highlights.
 
 3. **The Studio & Handwritten Certifications (`#studio-section`)**
    - Dark upper halftone band featuring continuous SVG curved marquee behind suit portrait (`yogaraj-about-suit-red.png`) and torn paper horizon.

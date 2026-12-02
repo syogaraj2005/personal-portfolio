@@ -60,7 +60,8 @@ const SKILLS_DATA = [
   { id: 'oops', name: 'OOPs', subtitle: 'Clean Object Design', gradient: 'linear-gradient(145deg, #240e38 0%, #0f0518 100%)', glow: 'rgba(192, 132, 252, 0.36)', accentColor: '#c084fc' },
   { id: 'git', name: 'Git', subtitle: 'Version Control', gradient: 'linear-gradient(145deg, #33100a 0%, #140503 100%)', glow: 'rgba(240, 80, 51, 0.36)', accentColor: '#f05033' },
   { id: 'github', name: 'GitHub', subtitle: 'Repos & Collaboration', gradient: 'linear-gradient(145deg, #161922 0%, #08090d 100%)', glow: 'rgba(255, 255, 255, 0.25)', accentColor: '#ffffff' },
-  { id: 'vscode', name: 'VS Code', subtitle: 'Primary Code Editor', gradient: 'linear-gradient(145deg, #061c36 0%, #020a16 100%)', glow: 'rgba(34, 166, 242, 0.38)', accentColor: '#22a6f2' }
+  { id: 'vscode', name: 'VS Code', subtitle: 'Primary Code Editor', gradient: 'linear-gradient(145deg, #061c36 0%, #020a16 100%)', glow: 'rgba(34, 166, 242, 0.38)', accentColor: '#22a6f2' },
+  { id: 'docker', name: 'Docker', subtitle: 'Containers & DevOps', gradient: 'linear-gradient(145deg, #062238 0%, #020c18 100%)', glow: 'rgba(36, 150, 237, 0.38)', accentColor: '#2496ed' }
 ];
 
 const EXPERIENCES_DATA = [

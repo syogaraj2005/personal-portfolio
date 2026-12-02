@@ -39,17 +39,17 @@ describe('Portfolio Backend API Integration Tests', () => {
     const apiJson = await apiHealth.json();
     assert.equal(apiJson.success, true);
     assert.equal(apiJson.data.projectCount, 6);
-    assert.equal(apiJson.data.skillCount, 23);
+    assert.equal(apiJson.data.skillCount, 24);
   });
 
-  it('GET /api/portfolio serves complete profile, 23 skills (no Docker), 4 experiences, 3 certifications, 6 projects', async () => {
+  it('GET /api/portfolio serves complete profile, 24 skills (including Docker), 4 experiences, 3 certifications, 6 projects', async () => {
     const res = await fetch(`${baseUrl}/api/portfolio`);
     assert.equal(res.status, 200);
     const body = await res.json();
     assert.equal(body.success, true);
     assert.equal(body.data.profile.location, 'Tirupur, Tamil Nadu, India');
-    assert.equal(body.data.skills.length, 23);
-    assert.equal(body.data.skills.some((s) => /docker/i.test(s.name)), false);
+    assert.equal(body.data.skills.length, 24);
+    assert.equal(body.data.skills.some((s) => /docker/i.test(s.name)), true);
     assert.equal(body.data.experiences.length, 4);
     assert.equal(body.data.certifications.length, 3);
     assert.equal(body.data.projects.length, 6);
