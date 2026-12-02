@@ -5,6 +5,7 @@ import { provideRouter } from '@angular/router';
 import { App } from './app';
 import { routes } from './app.routes';
 import { HeroComponent, HERO_CONFIG } from './components/hero/hero.component';
+import { PreloaderComponent } from './components/preloader/preloader.component';
 import { AboutLayoutComponent } from './components/about-section/about-layout.component';
 import { ProjectDetailComponent } from './pages/project-detail/project-detail.component';
 import { PROJECTS_DATA } from './data/projects-data';
@@ -16,7 +17,7 @@ describe('Portfolio Full Application Test Suite', () => {
   beforeEach(async () => {
     window.scrollTo = () => {};
     await TestBed.configureTestingModule({
-      imports: [App, HeroComponent, AboutLayoutComponent, ProjectDetailComponent],
+      imports: [App, PreloaderComponent, HeroComponent, AboutLayoutComponent, ProjectDetailComponent],
       providers: [provideRouter(routes), provideHttpClient(), provideHttpClientTesting()]
     }).compileComponents();
 
@@ -34,9 +35,27 @@ describe('Portfolio Full Application Test Suite', () => {
     const el = fixture.nativeElement as HTMLElement;
 
     expect(fixture.componentInstance.title).toBe('Yogaraj S — Personal Portfolio');
+    expect(el.querySelector('app-preloader')).toBeTruthy();
     expect(el.querySelector('router-outlet')).toBeTruthy();
     expect(el.querySelector('app-resume-modal')).toBeTruthy();
     expect(el.querySelector('app-header')).toBeNull();
+  });
+
+  it('renders 0-100 Preloader with editorial counter, status label, and 100% completion transition', () => {
+    const fixture = TestBed.createComponent(PreloaderComponent);
+    fixture.detectChanges();
+    const cmp = fixture.componentInstance;
+    const el = fixture.nativeElement as HTMLElement;
+
+    expect(cmp.progress()).toBeGreaterThanOrEqual(0);
+    expect(cmp.progress()).toBeLessThanOrEqual(100);
+    expect(el.querySelector('.counter-digits')).toBeTruthy();
+    expect(el.querySelector('.loader-meta')?.textContent?.trim()).toBe('PORTFOLIO OF YOGARAJ S');
+
+    cmp.progress.set(100);
+    fixture.detectChanges();
+    expect(cmp.formattedProgress).toBe('100');
+    expect(cmp.statusLabel).toBe('READY');
   });
 
   it('renders Home Hero with single-word portfolio text, real signature asset, and 5 nav items including Studio', () => {

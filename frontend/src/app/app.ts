@@ -1,6 +1,7 @@
 import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { RouterOutlet } from '@angular/router';
+import { PreloaderComponent } from './components/preloader/preloader.component';
 import { ResumeModalComponent } from './components/resume-modal/resume-modal.component';
 
 @Component({
@@ -9,6 +10,7 @@ import { ResumeModalComponent } from './components/resume-modal/resume-modal.com
   imports: [
     CommonModule,
     RouterOutlet,
+    PreloaderComponent,
     ResumeModalComponent
   ],
   templateUrl: './app.html',

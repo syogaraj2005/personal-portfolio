@@ -1,0 +1,56 @@
+<div
+  *ngIf="!isDone()"
+  class="editorial-preloader"
+  [class.is-exiting]="isExiting()"
+  role="status"
+  aria-live="polite"
+  [attr.aria-label]="'Loading portfolio ' + progress() + ' percent'"
+>
+  <!-- Matching Crumpled Graph-Paper Background Layers -->
+  <div class="loader-grid-bg" aria-hidden="true"></div>
+  <div class="loader-creases-bg" aria-hidden="true"></div>
+  <div class="loader-grain-bg" aria-hidden="true"></div>
+
+  <div class="loader-inner">
+    <!-- Top Bar -->
+    <div class="loader-top-bar">
+      <span class="loader-meta">PORTFOLIO OF YOGARAJ S</span>
+      <span class="loader-meta">2026</span>
+    </div>
+
+    <!-- Center Editorial Symbols & Status -->
+    <div class="loader-center-status">
+      <div class="loader-symbols" aria-hidden="true">
+        <svg class="l-sym l-spin-slow" viewBox="0 0 100 100" fill="currentColor">
+          <path d="M50 4 L58 28 L79 13 L71 37 L96 36 L75 51 L95 69 L69 68 L74 93 L54 75 L43 97 L41 72 L18 85 L29 62 L5 60 L26 46 L10 27 L34 33 L32 8 L46 29 Z" />
+        </svg>
+        <svg class="l-sym l-pulse" viewBox="0 0 100 100" fill="currentColor">
+          <path d="M50 4 C54 34, 66 46, 96 50 C66 54, 54 66, 50 96 C46 66, 34 54, 4 50 C34 46, 46 34, 50 4 Z" />
+        </svg>
+        <svg class="l-sym" viewBox="0 0 100 100" fill="currentColor">
+          <circle cx="50" cy="24" r="17" />
+          <circle cx="24" cy="48" r="17" />
+          <circle cx="76" cy="48" r="17" />
+          <circle cx="50" cy="64" r="15" />
+          <path d="M50 56 L38 92 L62 92 Z" />
+        </svg>
+      </div>
+      <p class="loader-status-text">{{ statusLabel }}</p>
+    </div>
+
+    <!-- Bottom Giant 00 -> 100 Counter + Progress Line -->
+    <div class="loader-bottom-counter">
+      <div class="counter-row">
+        <span class="counter-digits">{{ formattedProgress }}</span>
+        <span class="counter-percent">%</span>
+      </div>
+
+      <div class="loader-track" aria-hidden="true">
+        <div
+          class="loader-track-fill"
+          [style.transform]="'scaleX(' + (progress() / 100) + ')'"
+        ></div>
+      </div>
+    </div>
+  </div>
+</div>
