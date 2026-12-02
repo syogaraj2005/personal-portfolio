@@ -83,6 +83,26 @@ export class AboutLayoutComponent implements OnInit, AfterViewInit, OnDestroy {
   readonly devPhotoSrc = 'assets/yogaraj-about-dev.png';
   readonly suitPhotoRedSrc = 'assets/yogaraj-about-suit-red.png';
 
+  readonly windLeaves: Array<{
+    left: string;
+    top: string;
+    scale: number;
+    delay: string;
+    duration: string;
+    arc: 'a' | 'b' | 'c';
+    tone: 'lime' | 'emerald' | 'olive';
+  }> = [
+    { left: '15%', top: '12%', scale: 1.0, delay: '-0.6s', duration: '4.4s', arc: 'a', tone: 'lime' },
+    { left: '18%', top: '24%', scale: 0.82, delay: '-2.3s', duration: '5.1s', arc: 'b', tone: 'emerald' },
+    { left: '11%', top: '8%', scale: 0.92, delay: '-3.8s', duration: '4.8s', arc: 'c', tone: 'lime' },
+    { left: '20%', top: '16%', scale: 0.74, delay: '-1.4s', duration: '5.7s', arc: 'a', tone: 'olive' },
+    { left: '13%', top: '28%', scale: 0.88, delay: '-4.2s', duration: '4.6s', arc: 'b', tone: 'lime' },
+    { left: '19%', top: '31%', scale: 0.7, delay: '-2.9s', duration: '6.0s', arc: 'c', tone: 'emerald' },
+    { left: '9%', top: '19%', scale: 0.8, delay: '-5.1s', duration: '5.4s', arc: 'a', tone: 'emerald' },
+    { left: '16%', top: '7%', scale: 0.96, delay: '-1.9s', duration: '4.9s', arc: 'b', tone: 'lime' },
+    { left: '14%', top: '35%', scale: 0.72, delay: '-3.1s', duration: '5.5s', arc: 'c', tone: 'olive' }
+  ];
+
   readonly paragraphs: string[] = [
     'Building software has never felt like just writing code to me. Its just how I turn ideas into reality.',
     'Ive always been drawn to engineering solutions that are clean and thoughtful—systems that feel fast, reliable, and intuitive. Thats why I enjoy everything from Java, Python & Flask backends to React JS, HTML/CSS UI, and MySQL databases.',

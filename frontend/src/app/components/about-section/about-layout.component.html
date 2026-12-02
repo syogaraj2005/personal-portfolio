@@ -613,12 +613,68 @@
             </svg>
           </button>
 
-          <img
-            src="assets/thankyou-illustrated.png"
-            alt="THANK YOU"
-            class="thankyou-illustrated-img"
-            loading="lazy"
-          />
+          <div class="thankyou-stage">
+            <img
+              src="assets/thankyou-illustrated.png"
+              alt="THANK YOU"
+              class="thankyou-illustrated-img thankyou-letters-layer"
+              loading="lazy"
+            />
+            <img
+              src="assets/thankyou-illustrated.png"
+              alt=""
+              aria-hidden="true"
+              class="thankyou-tree-sway-layer"
+              loading="lazy"
+            />
+
+            <!-- Subtle Wind Gust Streaks Passing Through the T Tree -->
+            <svg
+              class="thankyou-wind-breeze"
+              viewBox="0 0 1000 250"
+              fill="none"
+              aria-hidden="true"
+            >
+              <path
+                class="wind-gust-line gust-1"
+                d="M 10 84 C 90 66, 170 62, 260 78 C 315 88, 360 76, 405 56"
+              />
+              <path
+                class="wind-gust-line gust-2"
+                d="M 28 122 C 115 110, 215 104, 330 120 C 395 130, 455 114, 515 92"
+              />
+              <path
+                class="wind-gust-line gust-3"
+                d="M 65 44 C 145 30, 225 28, 310 42 C 360 50, 405 38, 445 20"
+              />
+            </svg>
+
+            <!-- Blowing Tree Leaves Drifting Across THANKYOU -->
+            <div class="thankyou-leaves-field" aria-hidden="true">
+              <svg
+                *ngFor="let leaf of windLeaves"
+                class="wind-leaf"
+                [ngClass]="['arc-' + leaf.arc, 'tone-' + leaf.tone]"
+                [style.left]="leaf.left"
+                [style.top]="leaf.top"
+                [style.--leaf-scale]="leaf.scale"
+                [style.animation-delay]="leaf.delay"
+                [style.animation-duration]="leaf.duration"
+                viewBox="0 0 36 24"
+              >
+                <path
+                  class="leaf-blade"
+                  d="M2 13 C9 2, 24 1, 34 9 C26 20, 12 22, 2 13 Z"
+                />
+                <path
+                  class="leaf-vein"
+                  d="M4 13 Q18 11 31 9"
+                  fill="none"
+                  stroke-linecap="round"
+                />
+              </svg>
+            </div>
+          </div>
         </div>
       </div>
     </div>

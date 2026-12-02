@@ -96,6 +96,9 @@ describe('Portfolio Full Application Test Suite', () => {
     expect(el.querySelector('.bf-copyright')?.textContent).toContain('2026 Yogaraj S. All rights reserved.');
     expect(el.querySelector('.bf-location-tag')?.textContent).toContain('Tirupur, Tamil Nadu, India');
     expect(el.querySelector('.thankyou-illustrated-img')).toBeTruthy();
+    expect(el.querySelector('.thankyou-tree-sway-layer')).toBeTruthy();
+    expect(el.querySelector('.thankyou-wind-breeze')).toBeTruthy();
+    expect(el.querySelectorAll('.wind-leaf').length).toBeGreaterThanOrEqual(8);
     expect(el.querySelector('.black-pen-svg')).toBeTruthy();
     expect(el.querySelector('.edu-college-logo')?.getAttribute('src')).toBe('assets/svhec-logo.png');
 
