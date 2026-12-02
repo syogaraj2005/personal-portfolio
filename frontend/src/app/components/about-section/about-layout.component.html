@@ -137,7 +137,15 @@
         <h2 class="section-subhead edu-heading">EDUCATION</h2>
         <div class="edu-block">
           <p class="edu-degree">{{ education.degree }}</p>
-          <p class="edu-meta">{{ education.meta }}</p>
+          <div class="edu-meta-row">
+            <img
+              [src]="education.collegeLogo"
+              alt="Shree Venkateshwara Hi-Tech Engineering College logo"
+              class="edu-college-logo"
+              loading="lazy"
+            />
+            <p class="edu-meta">{{ education.meta }}</p>
+          </div>
         </div>
       </div>
 

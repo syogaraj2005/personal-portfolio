@@ -485,7 +485,7 @@
 .edu-block {
   display: flex;
   flex-direction: column;
-  gap: 3px;
+  gap: 6px;
 }
 
 .edu-degree {
@@ -494,9 +494,26 @@
   color: #161616;
 }
 
+.edu-meta-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.edu-college-logo {
+  width: clamp(34px, 2.9vw, 42px);
+  height: clamp(30px, 2.6vw, 38px);
+  object-fit: contain;
+  flex-shrink: 0;
+  display: block;
+  filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.12));
+}
+
 .edu-meta {
   font-size: clamp(0.82rem, 0.95vw, 0.92rem);
+  line-height: 1.38;
   color: #444444;
+  margin: 0;
 }
 
 /* Right Column: SKILLS (2x3 Glossy App Icons) + EXPERIENCE */

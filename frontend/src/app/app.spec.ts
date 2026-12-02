@@ -97,6 +97,7 @@ describe('Portfolio Full Application Test Suite', () => {
     expect(el.querySelector('.bf-location-tag')?.textContent).toContain('Tirupur, Tamil Nadu, India');
     expect(el.querySelector('.thankyou-illustrated-img')).toBeTruthy();
     expect(el.querySelector('.black-pen-svg')).toBeTruthy();
+    expect(el.querySelector('.edu-college-logo')?.getAttribute('src')).toBe('assets/svhec-logo.png');
 
     cmp.openPolicy('privacy');
     fixture.detectChanges();
