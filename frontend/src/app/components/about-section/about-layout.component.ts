@@ -111,7 +111,8 @@ export class AboutLayoutComponent implements OnInit, AfterViewInit, OnDestroy {
 
   readonly education = {
     degree: 'B.E. Computer Science and Engineering',
-    meta: 'Shree Venkateshwara Hi-Tech Engineering College | 2023 - 2027',
+    college: 'Shree Venkateshwara Hi-Tech Engineering College',
+    period: '2023 - 2027',
     collegeLogo: 'assets/svhec-logo.png'
   };
 

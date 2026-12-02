@@ -101,6 +101,7 @@ describe('Portfolio Full Application Test Suite', () => {
     expect(el.querySelectorAll('.wind-leaf').length).toBeGreaterThanOrEqual(8);
     expect(el.querySelector('.black-pen-svg')).toBeTruthy();
     expect(el.querySelector('.edu-college-logo')?.getAttribute('src')).toBe('assets/svhec-logo.png');
+    expect(el.querySelector('.edu-period')?.textContent?.trim()).toBe('2023 - 2027');
 
     cmp.openPolicy('privacy');
     fixture.detectChanges();
