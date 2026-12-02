@@ -6,7 +6,7 @@ const apiRoutes = require('./routes/api');
 const { ensureStorageReady } = require('./data/portfolioStore');
 
 const app = express();
-const PORT = process.env.PORT || (process.env.FLY_APP_NAME ? 8080 : 5000);
+const PORT = process.env.PORT || (process.env.FLY_APP_NAME ? 3000 : 5000);
 const HOST = process.env.HOST || '0.0.0.0';
 
 ensureStorageReady();
