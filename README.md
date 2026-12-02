@@ -105,6 +105,6 @@ Run backend and frontend in two separate terminals:
 npm run backend:dev
 
 # Terminal 2 — Angular Dev Server (:4200 with /api proxy -> :5000)
-npm start
+npm run dev
 ```
 Open **[http://localhost:4200](http://localhost:4200)** in your browser.
