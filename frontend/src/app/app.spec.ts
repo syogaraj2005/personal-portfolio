@@ -114,6 +114,7 @@ describe('Portfolio Full Application Test Suite', () => {
   it('validates all 6 ShowcaseProject website URLs and ProjectDetail Appreciate interaction', () => {
     expect(PROJECTS_DATA.length).toBe(6);
     const byId = Object.fromEntries(PROJECTS_DATA.map((p) => [p.id, p]));
+    expect(byId['techmart'].websiteUrl).toBe('https://techmart.fly.dev/');
     expect(byId['bookmind'].websiteUrl).toBe('https://bookshare-app.onrender.com/');
     expect(byId['tn-ridex-pro'].websiteUrl).toBe('https://ridex-tn-pro.onrender.com/profile');
     expect(byId['career-copilot'].websiteUrl).toBe('https://career-copilot-9ihc.onrender.com/');

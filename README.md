@@ -35,7 +35,7 @@ A real-world full-stack editorial personal portfolio engineered for **Yogaraj S*
 
 4. **Projects Collage & 3D Detail Pages (`#studio-projects-band` & `/projects/:id`)**
    - Scrolling `PROJECTS` ribbon + 6 staggered tilted Polaroid cards:
-     - **01 — TECHMART** (`Go`, `WebAssembly`, `Groq API`, `Llama 3`)
+     - **01 — TECHMART** (`Go`, `WebAssembly`, `Groq API`, `Llama 3`) — Live: https://techmart.fly.dev/
      - **02 — BookMind** (`Java`, `Spring Boot`, `MySQL`) — Live: https://bookshare-app.onrender.com/
      - **03 — TN RideX Pro** (`Java`, `MySQL`, `REST APIs`) — Live: https://ridex-tn-pro.onrender.com/profile
      - **04 — AI Interview Bot** (`Python`, `Flask`, `Streamlit`, `Cohere AI`) — Source: https://github.com/syogaraj2005/Interview-AI-bot/blob/main/project.py

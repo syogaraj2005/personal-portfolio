@@ -56,6 +56,10 @@ describe('Portfolio Backend API Integration Tests', () => {
   });
 
   it('GET /api/projects/:id validates project links and returns 404 for unknown project', async () => {
+    const techmart = await fetch(`${baseUrl}/api/projects/techmart`);
+    assert.equal(techmart.status, 200);
+    assert.equal((await techmart.json()).data.websiteUrl, 'https://techmart.fly.dev/');
+
     const bookmind = await fetch(`${baseUrl}/api/projects/bookmind`);
     assert.equal(bookmind.status, 200);
     const bmJson = await bookmind.json();

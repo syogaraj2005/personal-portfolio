@@ -108,7 +108,7 @@ const PROJECTS_DATA = [
     secondaryImage: 'assets/projects/career-copilot.jpg',
     tilt: 'rotate(-4deg) translateY(6px)',
     accentColor: '#eab308',
-    websiteUrl: 'https://github.com/syogaraj2005',
+    websiteUrl: 'https://techmart.fly.dev/',
     githubUrl: 'https://github.com/syogaraj2005'
   },
   {
