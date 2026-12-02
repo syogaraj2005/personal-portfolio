@@ -772,60 +772,73 @@
   }
 
   .editorial-center-stage {
-    padding: 16px;
-    padding-bottom: 64px;
+    padding: 12px 6px 64px;
+  }
+
+  .portfolio-lockup {
+    max-width: 98vw;
+    column-gap: 0;
+  }
+
+  .meta-role-cell,
+  .meta-year-cell {
+    padding-bottom: clamp(20px, 5vw, 34px);
   }
 
   .meta-extended-text {
-    font-size: clamp(0.42rem, 1.85vw, 0.66rem);
-    letter-spacing: 0.1em;
+    font-size: clamp(0.48rem, 2.15vw, 0.78rem);
+    letter-spacing: 0.08em;
   }
 
   .word-left-cell {
     padding: clamp(4px, 1vw, 10px) 0;
+    margin-right: clamp(-6px, -1.2vw, -2px);
 
     .echo-word-stack {
-      transform: scaleX(1.06);
-      margin-left: 0.16em;
+      transform: scaleX(1.12);
+      transform-origin: right center;
+      margin-left: 0.14em;
     }
   }
 
   .word-right-cell {
     padding: clamp(4px, 1vw, 10px) 0;
+    margin-left: clamp(-16px, -3.6vw, -8px);
 
     .echo-word-stack {
-      transform: scaleX(1.06);
-      margin-right: 0.09em;
+      transform: scaleX(1.12);
+      transform-origin: left center;
+      margin-right: 0.06em;
     }
   }
 
   .echo-word-stack {
-    font-size: clamp(1.95rem, 10.2vw, 4rem);
-    letter-spacing: -0.04em;
+    font-size: clamp(3.1rem, 18.6vw, 7.6rem);
+    letter-spacing: -0.045em;
   }
 
   .portrait-o-cell {
-    width: clamp(2.85rem, 12.2vw, 5.2rem);
-    height: clamp(2.85rem, 12.2vw, 5.2rem);
+    width: clamp(3.8rem, 22.2vw, 8.8rem);
+    height: clamp(3.8rem, 22.2vw, 8.8rem);
   }
 
   .portrait-head-wrap {
-    height: clamp(4.1rem, 17.5vw, 7.4rem);
+    height: clamp(5.4rem, 31.2vw, 12.2rem);
     width: auto;
   }
 
   .signature-callout-cell {
-    padding-left: clamp(10px, 4.5vw, 28px);
-    margin-top: clamp(20px, 4vh, 34px);
+    padding-left: clamp(4px, 1.8vw, 16px);
+    margin-top: clamp(24px, 5.2vw, 40px);
   }
 
   .curved-arrow-svg {
-    width: clamp(22px, 6vw, 34px);
-    height: clamp(26px, 7vw, 42px);
+    width: clamp(24px, 6.4vw, 38px);
+    height: clamp(28px, 7.5vw, 46px);
   }
 
   .handwritten-signature-img {
-    width: clamp(82px, 22vw, 134px);
+    width: clamp(90px, 24vw, 150px);
   }
 
   .bottom-symbols-bar {
